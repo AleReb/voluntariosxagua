@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "asset": "aMh8DJzqhNkKhKNt3GDSiS",
   "server": "https://eu.kobotoolbox.org",
-  "count": 77,
+  "count": 81,
   "records": [
     {
       "koboId": 822779303,
@@ -4622,6 +4622,246 @@
         "turbidity": null,
         "hardness": 160.0,
         "alkalinity": 87.0
+      }
+    },
+    {
+      "koboId": 843350192,
+      "date": "2026-12-06",
+      "stationId": "banos-morales-estero",
+      "validationStatus": "not_reviewed",
+      "samples": {
+        "waterTemp": [
+          7.3,
+          7.2,
+          7.2
+        ],
+        "ph": [
+          7.8,
+          7.8,
+          7.8
+        ],
+        "conductivity": [
+          490.0,
+          510.0,
+          490.0
+        ],
+        "tds": [
+          240.0,
+          250.0,
+          240.0
+        ],
+        "salinity": [
+          null,
+          null,
+          null
+        ],
+        "orp": [
+          null,
+          null,
+          null
+        ],
+        "turbidity": [
+          53.6,
+          53.9,
+          51.6
+        ],
+        "hardness": [
+          160.0
+        ],
+        "alkalinity": [
+          135.0
+        ]
+      },
+      "values": {
+        "waterTemp": 7.233333,
+        "ph": 7.8,
+        "conductivity": 496.666667,
+        "tds": 243.333333,
+        "salinity": null,
+        "orp": null,
+        "turbidity": 53.033333,
+        "hardness": 160.0,
+        "alkalinity": 135.0
+      }
+    },
+    {
+      "koboId": 843349946,
+      "date": "2026-12-06",
+      "stationId": "banos-morales-volcan",
+      "validationStatus": "not_reviewed",
+      "samples": {
+        "waterTemp": [
+          6.6,
+          6.5,
+          6.4
+        ],
+        "ph": [
+          7.5,
+          7.6,
+          7.6
+        ],
+        "conductivity": [
+          1010.0,
+          1030.0,
+          970.0
+        ],
+        "tds": [
+          500.0,
+          510.0,
+          480.0
+        ],
+        "salinity": [
+          null,
+          null,
+          null
+        ],
+        "orp": [
+          null,
+          null,
+          null
+        ],
+        "turbidity": [
+          381.0,
+          373.0,
+          371.0
+        ],
+        "hardness": [
+          350.0
+        ],
+        "alkalinity": [
+          138.0
+        ]
+      },
+      "values": {
+        "waterTemp": 6.5,
+        "ph": 7.566667,
+        "conductivity": 1003.333333,
+        "tds": 496.666667,
+        "salinity": null,
+        "orp": null,
+        "turbidity": 375.0,
+        "hardness": 350.0,
+        "alkalinity": 138.0
+      }
+    },
+    {
+      "koboId": 843350735,
+      "date": "2026-12-06",
+      "stationId": "san-gabriel-maipo",
+      "validationStatus": "not_reviewed",
+      "samples": {
+        "waterTemp": [
+          10.0,
+          9.6,
+          9.7
+        ],
+        "ph": [
+          8.65,
+          8.77,
+          8.78
+        ],
+        "conductivity": [
+          948.0,
+          958.0,
+          964.0
+        ],
+        "tds": [
+          625.0,
+          631.0,
+          634.0
+        ],
+        "salinity": [
+          435.0,
+          438.0,
+          443.0
+        ],
+        "orp": [
+          231.0,
+          236.0,
+          238.0
+        ],
+        "turbidity": [
+          null,
+          null,
+          null
+        ],
+        "hardness": [
+          310.0
+        ],
+        "alkalinity": [
+          198.0
+        ]
+      },
+      "values": {
+        "waterTemp": 9.766667,
+        "ph": 8.733333,
+        "conductivity": 956.666667,
+        "tds": 630.0,
+        "salinity": 438.666667,
+        "orp": 235.0,
+        "turbidity": null,
+        "hardness": 310.0,
+        "alkalinity": 198.0
+      }
+    },
+    {
+      "koboId": 843351192,
+      "date": "2026-12-06",
+      "stationId": "san-gabriel-yeso",
+      "validationStatus": "not_reviewed",
+      "samples": {
+        "waterTemp": [
+          12.6,
+          12.5,
+          12.5
+        ],
+        "ph": [
+          8.95,
+          8.94,
+          8.94
+        ],
+        "conductivity": [
+          557.0,
+          557.0,
+          565.0
+        ],
+        "tds": [
+          368.0,
+          368.0,
+          372.0
+        ],
+        "salinity": [
+          245.0,
+          244.0,
+          247.0
+        ],
+        "orp": [
+          220.4,
+          226.5,
+          233.0
+        ],
+        "turbidity": [
+          null,
+          null,
+          null
+        ],
+        "hardness": [
+          220.0
+        ],
+        "alkalinity": [
+          84.0
+        ]
+      },
+      "values": {
+        "waterTemp": 12.533333,
+        "ph": 8.943333,
+        "conductivity": 559.666667,
+        "tds": 369.333333,
+        "salinity": 245.333333,
+        "orp": 226.633333,
+        "turbidity": null,
+        "hardness": 220.0,
+        "alkalinity": 84.0
       }
     }
   ]
