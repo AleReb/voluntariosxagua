@@ -154,29 +154,11 @@ faltantes, las unidades y la consistencia de las mediciones.
 
 ## Descarga y uso responsable
 
-Actualmente los botones CSV y JSON descargan todos los registros, sin aplicar
-los filtros visibles de estaciones o parámetros. La descarga por sitio
-solicitada en el Word todavía está pendiente.
-
-Las mediciones
-son realizadas por voluntarios con instrumentos calibrados por ellos mismos;
-buscan la mayor precisión posible con los recursos disponibles, pero los
-instrumentos no están certificados por la DGA. Se propone seguir protocolos de
-datos abiertos de UNESCO.
-
-Quienes usen los datos o gráficos deben considerar el lugar, la fecha y hora de
-medición y las condiciones climáticas recientes, y dar crédito a **Voluntarios
-por el Agua**. Los valores de pH y conductividad mencionados en los documentos
-son referencias a mostrar, no una evaluación regulatoria completa; las normas y
-su fuente deben confirmarse antes de presentarlas como tales.
-
-El aviso «Sobre los datos» de la web recoge parte de este contenido. Falta
-completarlo con la hora como contexto de interpretación, el esfuerzo por obtener
-la mayor precisión posible y la intención de seguir los protocolos de datos
-abiertos de UNESCO. Esa intención no equivale a una certificación. También falta
-hacer accesible el aviso junto a los botones de descarga; no se ha solicitado una
-ventana de aceptación. El texto completo y su estado se registran en
-[cambiosv1.md](cambiosv1/cambiosv1.md#disclaimer-y-descarga-de-datos).
+El selector «Sitio de descarga» permite descargar las mediciones de una estación
+o de los siete sitios, en CSV o JSON. Ambos formatos incluyen todos los
+parámetros y fechas disponibles para la selección. Junto a los botones figuran
+el aviso de ciencia ciudadana, la solicitud de agradecimiento y el contacto del
+proyecto en Instagram.
 
 ## Archivos y fuentes
 
@@ -200,21 +182,15 @@ ventana de aceptación. El texto completo y su estado se registran en
   del acceso a ArcGIS, la estructura de datos y la propuesta inicial.
 - `abril2022anov2026_VPA.xlsx`: datos históricos en siete hojas.
 - `antecedentes.txt`: mensaje con la idea general y las referencias de inspiración.
-- `fotos/`: fotografías organizadas por carpetas. Además de los tres lugares
-  publicados, se conservan fuentes de Canelo, Puente Alto y San Alfonso que se
-  excluyen de las galerías públicas.
+- `fotos/`: series numeradas de Canelo, Guayacán, San Gabriel y Baños Morales.
+  Canelo tiene una segunda serie en `Canelo/Canelo_vista Alta/`. Los tres
+  mosaicos vigentes están en `Otros/`. Para actualizar las series se copian
+  las fotos del [Drive del proyecto](https://drive.google.com/drive/folders/13NccSuIpB6xJtiePM46Lxa0sAj1hAgfN)
+  a la carpeta correspondiente y se vuelve a ejecutar el generador. El prefijo
+  numérico determina el orden de cada serie.
 
 ## Pendientes y propuestas para la siguiente revisión
 
-Prioridad propuesta: completar primero el aviso y aclarar las descargas;
-después validar ubicaciones y referencias; finalmente ampliar las funciones de
-contacto, navegación temporal y actualización. Estas propuestas no se consideran
-implementadas.
-
-- **Disclaimer y descargas:** incorporar el texto completo documentado, vincularlo
-  desde los botones e indicar que la descarga actual contiene todos los registros.
-  Agregar una opción explícita de descarga por sitio, conservando la descarga
-  completa.
 - **Coordenadas y mapa:** confirmar el sistema de referencia de las coordenadas
   UTM y validar las ubicaciones. En el documento hay una coordenada repetida para
   Guayacán en los ríos Maipo y Colorado, además de valores con formato ambiguo
@@ -234,9 +210,8 @@ implementadas.
   la planilla pública. El workflow ya integra el respaldo normalizado y guarda
   sus cambios en Git; falta verificar la nueva ejecución remota y acordar la
   revisión científica de los registros sin validar.
-- **Fotos:** las galerías incluyen Guayacán, San Gabriel, Baños Morales y resúmenes en Otros. Queda pendiente asociar cada foto con una fecha verificada y acordar la carga mensual.
-- **Adjuntos faltantes:** recibir los originales de las dos nuevas fotos de
-  Guayacán y los nuevos resúmenes independientes de San Gabriel y Baños Morales.
+- **Fotos:** queda pendiente acordar la carga mensual y validar fechas ambiguas
+  en los nombres recibidos.
 - **Contacto del proyecto:** implementar el formulario solicitado, dirigido a
   `zoefleming24@gmail.com`, y acordar su mecanismo de envío. Actualmente está
   disponible Instagram `@voluntariosxelagua`; el correo del footer es del webmaster.
@@ -253,10 +228,8 @@ Cambios aplicados en `docs/`, el generador y GitHub Actions:
 - Logo original visible en cabecera, portada y pie; imágenes de instrumentos y del equipo.
 - Guayacán reemplaza a El Manzano en nombres públicos, dos hojas de la planilla y carpeta de fotos. Los valores y el formato de la planilla se conservan.
 - Siete estaciones con colores y trazos estables; triángulos para las tres del Maipo, círculos para las otras cuatro. La vista inicial muestra las tres del Maipo. Se pueden sumar los grupos Maipo, Colorado y Yeso, y Volcán y Estero Morales; las casillas y botones Todas / Solo río Maipo / Ninguna controlan gráficos y estadísticas.
-- Fotografías repetitivas solo de Guayacán, San Gabriel y Baños Morales; resúmenes en Otros. Se conserva el material fuente de los demás sectores sin publicarlo.
-- Se incorpora el resumen de Guayacán hasta noviembre de 2026 del Word revisado. Las dos fotos individuales nuevas mencionadas en el mensaje no vienen como archivos separados: aparecen en el resumen, no se reconstruyeron desde él. Los otros dos resúmenes disponibles siguen siendo los originales recibidos en `fotos/`.
-- Disclaimer abreviado al final de Mediciones; CSV y JSON con todos los registros.
-  La ampliación del aviso y la descarga por sitio siguen pendientes.
+- Galerías actualizadas con las fotos de Drive y los tres mosaicos recibidos en diciembre de 2026.
+- Aviso y contacto del proyecto junto a las descargas mensuales por sitio.
 - Footer con webmaster Alejandro Rebolledo, correo clickeable
   `arebolledo@udd.cl` y etiqueta de versión v1, con ajuste para pantallas móviles.
 - Integración de Kobo con el historial, respaldo de mediciones versionado y
