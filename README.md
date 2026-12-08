@@ -9,10 +9,9 @@ herramienta pública, fácil de explorar y que el equipo pueda actualizar cada m
 Se inspira en el sitio de salud del río Aconcagua y en la presentación de datos de
 Aconcagua Aire.
 
-Hay una primera versión estática del sitio en `docs/`. Está pensada para
-publicarse con GitHub Pages y lee los datos de la planilla y las fotografías
-mediante un generador local. GitHub Actions sincroniza las mediciones de Kobo y
-publica el resultado estático, sin servidor de aplicación ni base de datos.
+El código de la web estática está en `docs/`. GitHub Actions sincroniza las
+mediciones de Kobo y publica los datos de la planilla y las fotografías en
+GitHub Pages. [Sitio público de Voluntarios por el Agua](https://alereb.github.io/voluntariosxagua/)
 
 Esta versión inicial implementa las cuatro secciones descritas abajo. Las
 coordenadas del mapa se convierten desde las UTM del documento suponiendo zona
@@ -22,9 +21,7 @@ Los valores proceden de la planilla histórica y del respaldo normalizado de Kob
 La versión indicada en el footer es **v1**. El pie incluye **Webmaster: Alejandro
 Rebolledo**, con enlace de correo a [arebolledo@udd.cl](mailto:arebolledo@udd.cl).
 Este correo corresponde al webmaster; el contacto del proyecto continúa en
-Instagram. La etiqueta v1 es informativa y no cambia automáticamente al editar
-el sitio. Los cambios de esta revisión están en el repositorio local; este
-documento no acredita un despliegue remoto.
+Instagram. La etiqueta v1 es informativa y se actualiza manualmente.
 
 ## Probar y publicar
 
@@ -42,7 +39,8 @@ Se requiere Python 3; no hay paquetes adicionales que instalar.
    python3 -m http.server 8000 --directory docs
    ```
 
-   Abre <http://localhost:8000>.
+   Abre <http://localhost:8000/#datos> y sigue el flujo de descarga descrito
+   abajo. Prueba tanto la confirmación como el botón **Cancelar**.
 
 Los archivos de datos JSON y las copias de las fotos se generan dentro de
 `docs/` y están excluidos de Git; el archivo Excel, `data/kobo/measurements.json`
@@ -154,11 +152,16 @@ faltantes, las unidades y la consistencia de las mediciones.
 
 ## Descarga y uso responsable
 
-El selector «Sitio de descarga» permite descargar las mediciones de una estación
-o de los siete sitios, en CSV o JSON. Ambos formatos incluyen todos los
-parámetros y fechas disponibles para la selección. Al pulsar un botón de descarga
-se abre el aviso sobre el uso de los datos con el contacto del proyecto en
-Instagram. El archivo se descarga al confirmar en esa ventana.
+1. En **Sitio de descarga**, elige una estación o **Todos los sitios**.
+2. Pulsa **Descargar CSV** o **Descargar JSON**. Se abre la ventana **Sobre el
+   uso de los datos**, con el aviso de ciencia ciudadana, la solicitud de
+   agradecimiento a Voluntarios por el Agua y el contacto del proyecto en
+   Instagram, **@voluntariosxelagua**.
+3. En la ventana, pulsa **Descargar CSV** o **Descargar JSON** para confirmar.
+   **Cancelar** o la tecla **Escape** cierran el aviso sin descargar el archivo.
+
+El archivo incluye todos los parámetros y fechas disponibles para la estación
+o los sitios elegidos. [Ir a las descargas](https://alereb.github.io/voluntariosxagua/#datos)
 
 ## Archivos y fuentes
 
