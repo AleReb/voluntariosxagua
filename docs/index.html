@@ -53,8 +53,13 @@
             <select id="parameter-select" aria-label="Elegir parámetro"></select>
           </label>
           <div class="download-actions">
-            <button id="download-csv" class="button button-dark" type="button">Descargar CSV</button>
-            <button id="download-json" class="button button-outline" type="button">JSON</button>
+            <label>Sitio de descarga
+              <select id="download-station"><option value="all">Todos los sitios</option></select>
+            </label>
+            <div class="download-formats">
+              <button id="download-csv" class="button button-dark" type="button" aria-haspopup="dialog">Descargar CSV</button>
+              <button id="download-json" class="button button-outline" type="button" aria-haspopup="dialog">Descargar JSON</button>
+            </div>
           </div>
         </div>
         <div class="parameter-picker" aria-label="Parámetros disponibles">
@@ -88,10 +93,6 @@
           <div id="summary-cards" class="summary-cards"></div>
           <p id="reference-note" class="source-note"></p>
           <p class="source-note">Los resúmenes se calculan con los registros disponibles y excluyen valores vacíos. Son descriptivos; no representan una evaluación oficial de calidad del agua.</p>
-        </div>
-        <div class="disclaimer">
-          <span class="disclaimer-icon" aria-hidden="true">i</span>
-          <p><strong>Sobre los datos.</strong> Son mediciones de ciencia ciudadana realizadas con instrumentos calibrados por voluntarios, no certificados por la DGA. Considera el lugar, la fecha y las condiciones recientes al interpretarlas. Si usas estos datos o gráficos, cita a <strong>Voluntarios por el Agua</strong>.</p>
         </div>
       </section>
 
@@ -133,11 +134,11 @@
             <p class="eyebrow">03 / El paisaje</p>
             <h2>Un mismo lugar, mes a mes</h2>
           </div>
-          <p class="section-note">Guayacán, San Gabriel y Baños Morales: fotografías mensuales y resúmenes de cómo cambia el entorno.</p>
+          <p class="section-note">Recorre las fotos mensuales de Canelo, Guayacán, San Gabriel y Baños Morales. En «Otros» puedes ver los tres resúmenes fotográficos.</p>
         </div>
         <div class="photo-controls">
-          <label>Sector
-            <select id="photo-location" aria-label="Filtrar fotografías por sector"></select>
+          <label>Galería
+            <select id="photo-location"></select>
           </label>
           <span id="photo-count" class="photo-count"></span>
         </div>
@@ -193,6 +194,16 @@
       </div>
       <a href="#inicio">Volver arriba ↑</a>
     </footer>
+    <dialog id="download-dialog" class="disclaimer" aria-labelledby="download-title">
+      <h2 id="download-title" tabindex="-1" autofocus>Sobre el uso de los datos</h2>
+      <p>Los voluntarios recopilan los datos con instrumentos que ellos mismos calibran. Este proyecto de ciencia ciudadana procura obtener la mayor precisión posible con los instrumentos disponibles, que no están certificados por la DGA. Queremos seguir los protocolos de datos abiertos de la UNESCO y compartir las mediciones mensuales de cada sitio.</p>
+      <p>Pedimos que uses los datos de forma responsable y tengas en cuenta la ubicación, la fecha y la hora de las mediciones, así como las condiciones climáticas recientes. Si usas los datos o gráficos de este sitio web, agradece a <strong>Voluntarios por el Agua</strong>.</p>
+      <p>Para más información sobre el proyecto y colaboraciones, escribe a <a href="https://www.instagram.com/voluntariosxelagua/">@voluntariosxelagua</a> en Instagram.</p>
+      <div class="disclaimer-actions">
+        <button id="download-cancel" class="button button-outline" type="button">Cancelar</button>
+        <button id="download-confirm" class="button button-dark" type="button">Descargar archivo</button>
+      </div>
+    </dialog>
     <dialog id="photo-dialog" class="photo-dialog">
       <button class="dialog-close" type="button" aria-label="Cerrar fotografía">×</button>
       <img id="dialog-image" alt="">

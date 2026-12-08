@@ -96,13 +96,15 @@ function populateSelects() {
   $("#map-parameter").innerHTML = options;
   $("#parameter-select").value = "waterTemp";
   $("#map-parameter").value = "waterTemp";
+  $("#download-station").innerHTML = '<option value="all">Todos los sitios</option>' + appData.stations.map((station) =>
+    `<option value="${escapeHtml(station.id)}">${escapeHtml(station.site)} · ${escapeHtml(station.river)}</option>`).join("");
 
   const years = [...new Set(appData.records.map((record) => waterYear(record.date)))].sort((a, b) => a - b);
   $("#map-year").innerHTML = `<option value="all">Todos los años</option>${years.map((year) =>
     `<option value="${year}">${YEAR_LABEL(year)}</option>`).join("")}`;
 
   const locations = [...new Set(appData.photos.map((photo) => photo.location))].sort((a, b) => a.localeCompare(b, "es"));
-  $("#photo-location").innerHTML = `<option value="all">Todos los sectores</option>${locations.map((location) =>
+  $("#photo-location").innerHTML = `<option value="all">Todas las galerías</option>${locations.map((location) =>
     `<option value="${escapeHtml(location)}">${escapeHtml(location)}</option>`).join("")}`;
 }
 
@@ -270,7 +272,7 @@ function renderPhotos() {
   const locations = [...new Set(availablePhotos().map((photo) => photo.location))]
     .filter((location) => selected === "all" || selected === location)
     .sort((a, b) => a.localeCompare(b, "es"));
-  $("#photo-count").textContent = `${locations.length} ${locations.length === 1 ? "sector" : "sectores"}`;
+  $("#photo-count").textContent = `${locations.length} ${locations.length === 1 ? "galería" : "galerías"}`;
   $("#photo-grid").innerHTML = locations.map((location) => {
     const images = locationPhotos(location);
     const index = (photoPositions.get(location) || 0) % images.length;
@@ -299,15 +301,22 @@ function downloadFile(filename, content, type) {
   URL.revokeObjectURL(url);
 }
 
-function downloadCsv() {
+function downloadData(format) {
+  const stationId = $("#download-station").value;
+  const records = stationId === "all" ? appData.records : appData.records.filter((record) => record.stationId === stationId);
+  const filename = stationId === "all" ? "voluntarios-por-el-agua-datos" : `voluntarios-por-el-agua-${stationId}`;
+  if (format === "json") {
+    downloadFile(`${filename}.json`, JSON.stringify(records, null, 2), "application/json");
+    return;
+  }
   const header = ["Fecha", "Año hídrico", "Sector", "Río", ...appData.parameters.map((parameter) => parameter.label)];
-  const rows = appData.records.map((record) => {
+  const rows = records.map((record) => {
     const station = stationById(record.stationId);
     return [record.date, YEAR_LABEL(waterYear(record.date)), station.site, station.river,
       ...appData.parameters.map((parameter) => metric(record, parameter.id) ?? "")];
   });
   const csv = [header, ...rows].map((row) => row.map((value) => `"${String(value).replaceAll('"', '""')}"`).join(",")).join("\r\n");
-  downloadFile("voluntarios-por-el-agua-datos.csv", `\uFEFF${csv}`, "text/csv;charset=utf-8");
+  downloadFile(`${filename}.csv`, `\uFEFF${csv}`, "text/csv;charset=utf-8");
 }
 
 function attachEvents() {
@@ -393,9 +402,22 @@ function attachEvents() {
     $("#dialog-caption").textContent = `${location} · ${photo.filename}`;
     $("#photo-dialog").showModal();
   });
-  $("#download-csv").addEventListener("click", downloadCsv);
-  $("#download-json").addEventListener("click", () =>
-    downloadFile("voluntarios-por-el-agua-datos.json", JSON.stringify(appData.records, null, 2), "application/json"));
+  const downloadDialog = $("#download-dialog");
+  const confirmDownload = $("#download-confirm");
+  let downloadFormat;
+  for (const format of ["csv", "json"]) {
+    $(`#download-${format}`).addEventListener("click", () => {
+      downloadFormat = format;
+      confirmDownload.textContent = `Descargar ${format.toUpperCase()}`;
+      downloadDialog.showModal();
+    });
+  }
+  $("#download-cancel").addEventListener("click", () => downloadDialog.close());
+  confirmDownload.addEventListener("click", () => {
+    if (!downloadDialog.open) return;
+    downloadDialog.close();
+    downloadData(downloadFormat);
+  });
   $("#menu-toggle").addEventListener("click", () => {
     const button = $("#menu-toggle");
     const expanded = button.getAttribute("aria-expanded") === "true";

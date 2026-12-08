@@ -8,13 +8,10 @@ por estar mencionada en este documento.
 
 ## Disclaimer y descarga de datos
 
-**Estado: parcial.** La web incluye un aviso «Sobre los datos» debajo de las
-estadísticas, pero resume el texto solicitado. Omite la hora de medición, la
-intención de seguir los protocolos de datos abiertos de UNESCO y la explicación
-del esfuerzo por obtener la mayor precisión posible con los instrumentos
-disponibles. El contacto está en otra sección. El Word vincula el aviso con el
-botón de descarga; actualmente los botones están arriba de los gráficos y el
-aviso al final de la sección, sin un enlace entre ambos.
+**Actualización de diciembre de 2026.** El selector de descarga permite elegir
+todos los sitios o una estación. Al pulsar CSV o JSON se abre una ventana con
+el aviso completo y el enlace a `@voluntariosxelagua`. La descarga inicia al
+confirmar en esa ventana.
 
 Texto completo solicitado en el Word, con correcciones de redacción:
 
@@ -33,10 +30,12 @@ La mención de UNESCO expresa una intención del proyecto, no una certificación
 ni un cumplimiento ya verificado. La referencia a la hora forma parte del
 contexto de interpretación; no implica que la planilla registre ese dato.
 
-**Pendiente:** completar el aviso y hacerlo accesible junto a la descarga. El
-Word no exige una ventana de aceptación. Los botones actuales descargan todos
-los registros en CSV o JSON, sin aplicar los filtros visibles; queda pendiente
-la descarga por sitio descrita en el Word y explicar el alcance de la descarga.
+## Actualización de fotografías de diciembre de 2026
+
+Se incorporaron las series de Canelo y Canelo · Vista alta, y se actualizaron
+Guayacán, San Gabriel y Baños Morales desde las carpetas compartidas. Cada
+serie sigue el prefijo numérico del archivo. «Otros» contiene los tres mosaicos
+recibidos, con fotografías hasta noviembre de 2026.
 
 ## Requisitos del Word que faltaban en este registro
 
@@ -49,7 +48,7 @@ la descarga por sitio descrita en el Word y explicar el alcance de la descarga.
 | Referencias de pH 6,5–8,7 y conductividad menor que 1900 µS/cm. | Se muestran como referencias indicadas por el proyecto. Falta confirmar la fuente y el alcance para presentarlas como normas. |
 | Mapa de siete estaciones, con colores, leyenda, selección de estación y parámetro, mediciones y resumen. | Implementado; las coordenadas siguen sujetas a validación del sistema de referencia y de los puntos repetidos de Guayacán. |
 | Línea de tiempo para avanzar por las mediciones del mapa. | Parcial: existe un selector de año hídrico, sin línea de tiempo ni navegación mensual. |
-| Fotografías mensuales de Guayacán, San Gabriel y Baños Morales, con navegación entre fotos y resúmenes. | Implementado. Los adjuntos anunciados y no recibidos se detallan en `revision-aplicada.md`. |
+| Fotografías mensuales de Guayacán, San Gabriel y Baños Morales, con navegación entre fotos y resúmenes. | Actualizado en diciembre de 2026 con las series de Drive y los tres resúmenes recibidos. |
 | Explicar el proyecto, frecuencia mensual, continuidad de los puntos, instrumentos y medición ocasional de bacterias. | Aplicado; el texto público indica monitoreo mensual, sin precisar el primer domingo. |
 | Formulario de contacto dirigido a `zoefleming24@gmail.com`. | Pendiente: solo se ofrece contacto por Instagram. |
 | Instagram `@voluntariosxelagua`, informe del primer año y dos videos de YouTube. | Aplicado. |
@@ -72,7 +71,7 @@ publicarlos.
 | San Gabriel | -33.786392 | -70.229894 | 1257 m |
 | Baños Morales | -33.826691 | -70.064452 | 1802 m |
 
-## Cambios solicitados en los mensajes y comentarios
+## Cambios solicitados en los mensajes y comentarios de noviembre de 2026
 
 - Reemplazar El Manzano por Guayacán en Excel, etiquetas de fotos y puntos de
   encuentro. Aplicado en nombres públicos y planilla; los puntos de encuentro

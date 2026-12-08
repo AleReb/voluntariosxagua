@@ -3,8 +3,8 @@
 
 import json
 import posixpath
+import re
 import shutil
-import sys
 import xml.etree.ElementTree as ET
 import zipfile
 from datetime import datetime, timedelta
@@ -18,6 +18,14 @@ SITE = ROOT / "docs"
 DATA_DIR = SITE / "data"
 PHOTO_SOURCE = ROOT / "fotos"
 PHOTO_OUTPUT = SITE / "fotos"
+PHOTO_GALLERIES = {
+    "Canelo": "Canelo",
+    "Canelo/Canelo_vista Alta": "Canelo · Vista alta",
+    "Guayacan": "Guayacán",
+    "San Gabriel": "San Gabriel",
+    "Baños Morales": "Baños Morales",
+    "Otros": "Otros",
+}
 
 MAIN_NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
 REL_NS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
@@ -176,30 +184,25 @@ def build_photo_index():
     PHOTO_OUTPUT.mkdir(parents=True)
 
     photos = []
-    skipped = []
-    for image in sorted(PHOTO_SOURCE.rglob("*")):
-        if not image.is_file():
-            continue
-        if image.suffix.lower() not in supported:
-            skipped.append(image.relative_to(ROOT).as_posix())
-            continue
-        relative = image.relative_to(PHOTO_SOURCE)
-        # Only the three continuous photographic monitoring sectors are public.
-        if len(relative.parts) > 1 and relative.parts[0] not in {"Guayacan", "San Gabriel", "Baños Morales"}:
-            continue
-        target = PHOTO_OUTPUT / relative
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(image, target)
-        photos.append({
-            "location": ("Guayacán" if relative.parts[0] == "Guayacan" else relative.parts[0]) if len(relative.parts) > 1 else "Otros",
-            "filename": image.name.replace("Manzano", "Guayacán"),
-            "path": (Path("fotos") / relative).as_posix(),
-        })
+    for folder, location in PHOTO_GALLERIES.items():
+        images = []
+        for image in (PHOTO_SOURCE / folder).iterdir():
+            if not image.is_file() or image.suffix.lower() not in supported:
+                continue
+            prefix = re.match(r"\d+", image.name)
+            if prefix or location == "Otros":
+                images.append((int(prefix[0]) if prefix else 0, image.name.casefold(), image))
 
-    if skipped:
-        print("Se omitieron formatos no compatibles con navegadores:", file=sys.stderr)
-        for filename in skipped:
-            print(f"  - {filename}", file=sys.stderr)
+        for _, _, image in sorted(images):
+            relative = image.relative_to(PHOTO_SOURCE)
+            target = PHOTO_OUTPUT / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(image, target)
+            photos.append({
+                "location": location,
+                "filename": image.name,
+                "path": (Path("fotos") / relative).as_posix(),
+            })
     return photos
 
 
