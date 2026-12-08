@@ -402,8 +402,22 @@ function attachEvents() {
     $("#dialog-caption").textContent = `${location} · ${photo.filename}`;
     $("#photo-dialog").showModal();
   });
-  $("#download-csv").addEventListener("click", () => downloadData("csv"));
-  $("#download-json").addEventListener("click", () => downloadData("json"));
+  const downloadDialog = $("#download-dialog");
+  const confirmDownload = $("#download-confirm");
+  let downloadFormat;
+  for (const format of ["csv", "json"]) {
+    $(`#download-${format}`).addEventListener("click", () => {
+      downloadFormat = format;
+      confirmDownload.textContent = `Descargar ${format.toUpperCase()}`;
+      downloadDialog.showModal();
+    });
+  }
+  $("#download-cancel").addEventListener("click", () => downloadDialog.close());
+  confirmDownload.addEventListener("click", () => {
+    if (!downloadDialog.open) return;
+    downloadDialog.close();
+    downloadData(downloadFormat);
+  });
   $("#menu-toggle").addEventListener("click", () => {
     const button = $("#menu-toggle");
     const expanded = button.getAttribute("aria-expanded") === "true";

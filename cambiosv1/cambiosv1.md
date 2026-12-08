@@ -8,9 +8,10 @@ por estar mencionada en este documento.
 
 ## Disclaimer y descarga de datos
 
-**Actualización de diciembre de 2026.** Los botones CSV y JSON incluyen un
-selector para descargar todos los sitios o una estación. El aviso completo y
-el enlace a `@voluntariosxelagua` aparecen junto a ambos botones.
+**Actualización de diciembre de 2026.** El selector de descarga permite elegir
+todos los sitios o una estación. Al pulsar CSV o JSON se abre una ventana con
+el aviso completo y el enlace a `@voluntariosxelagua`. La descarga inicia al
+confirmar en esa ventana.
 
 Texto completo solicitado en el Word, con correcciones de redacción:
 

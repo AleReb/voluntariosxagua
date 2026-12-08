@@ -57,19 +57,11 @@
               <select id="download-station"><option value="all">Todos los sitios</option></select>
             </label>
             <div class="download-formats">
-              <button id="download-csv" class="button button-dark" type="button">Descargar CSV</button>
-              <button id="download-json" class="button button-outline" type="button">Descargar JSON</button>
+              <button id="download-csv" class="button button-dark" type="button" aria-haspopup="dialog">Descargar CSV</button>
+              <button id="download-json" class="button button-outline" type="button" aria-haspopup="dialog">Descargar JSON</button>
             </div>
           </div>
         </div>
-        <aside class="disclaimer" aria-label="Sobre el uso de los datos">
-          <span class="disclaimer-icon" aria-hidden="true">i</span>
-          <div>
-            <p><strong>Sobre el uso de los datos.</strong> Los voluntarios recopilan los datos con instrumentos que ellos mismos calibran. Este proyecto de ciencia ciudadana procura obtener la mayor precisión posible con los instrumentos disponibles, que no están certificados por la DGA. Queremos seguir los protocolos de datos abiertos de la UNESCO y compartir las mediciones mensuales de cada sitio.</p>
-            <p>Pedimos que uses los datos de forma responsable y tengas en cuenta la ubicación, la fecha y la hora de las mediciones, así como las condiciones climáticas recientes. Si usas los datos o gráficos de este sitio web, agradece a <strong>Voluntarios por el Agua</strong>.</p>
-            <p>Para más información sobre el proyecto y colaboraciones, escribe a <a href="https://www.instagram.com/voluntariosxelagua/">@voluntariosxelagua</a> en Instagram.</p>
-          </div>
-        </aside>
         <div class="parameter-picker" aria-label="Parámetros disponibles">
           <p>Elige qué quieres explorar</p>
           <div id="parameter-buttons" class="parameter-buttons"></div>
@@ -202,6 +194,16 @@
       </div>
       <a href="#inicio">Volver arriba ↑</a>
     </footer>
+    <dialog id="download-dialog" class="disclaimer" aria-labelledby="download-title">
+      <h2 id="download-title" tabindex="-1" autofocus>Sobre el uso de los datos</h2>
+      <p>Los voluntarios recopilan los datos con instrumentos que ellos mismos calibran. Este proyecto de ciencia ciudadana procura obtener la mayor precisión posible con los instrumentos disponibles, que no están certificados por la DGA. Queremos seguir los protocolos de datos abiertos de la UNESCO y compartir las mediciones mensuales de cada sitio.</p>
+      <p>Pedimos que uses los datos de forma responsable y tengas en cuenta la ubicación, la fecha y la hora de las mediciones, así como las condiciones climáticas recientes. Si usas los datos o gráficos de este sitio web, agradece a <strong>Voluntarios por el Agua</strong>.</p>
+      <p>Para más información sobre el proyecto y colaboraciones, escribe a <a href="https://www.instagram.com/voluntariosxelagua/">@voluntariosxelagua</a> en Instagram.</p>
+      <div class="disclaimer-actions">
+        <button id="download-cancel" class="button button-outline" type="button">Cancelar</button>
+        <button id="download-confirm" class="button button-dark" type="button">Descargar archivo</button>
+      </div>
+    </dialog>
     <dialog id="photo-dialog" class="photo-dialog">
       <button class="dialog-close" type="button" aria-label="Cerrar fotografía">×</button>
       <img id="dialog-image" alt="">

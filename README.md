@@ -156,9 +156,9 @@ faltantes, las unidades y la consistencia de las mediciones.
 
 El selector «Sitio de descarga» permite descargar las mediciones de una estación
 o de los siete sitios, en CSV o JSON. Ambos formatos incluyen todos los
-parámetros y fechas disponibles para la selección. Junto a los botones figuran
-el aviso de ciencia ciudadana, la solicitud de agradecimiento y el contacto del
-proyecto en Instagram.
+parámetros y fechas disponibles para la selección. Al pulsar un botón de descarga
+se abre el aviso sobre el uso de los datos con el contacto del proyecto en
+Instagram. El archivo se descarga al confirmar en esa ventana.
 
 ## Archivos y fuentes
 
@@ -229,7 +229,7 @@ Cambios aplicados en `docs/`, el generador y GitHub Actions:
 - Guayacán reemplaza a El Manzano en nombres públicos, dos hojas de la planilla y carpeta de fotos. Los valores y el formato de la planilla se conservan.
 - Siete estaciones con colores y trazos estables; triángulos para las tres del Maipo, círculos para las otras cuatro. La vista inicial muestra las tres del Maipo. Se pueden sumar los grupos Maipo, Colorado y Yeso, y Volcán y Estero Morales; las casillas y botones Todas / Solo río Maipo / Ninguna controlan gráficos y estadísticas.
 - Galerías actualizadas con las fotos de Drive y los tres mosaicos recibidos en diciembre de 2026.
-- Aviso y contacto del proyecto junto a las descargas mensuales por sitio.
+- Aviso y contacto del proyecto en la ventana que se abre antes de descargar las mediciones.
 - Footer con webmaster Alejandro Rebolledo, correo clickeable
   `arebolledo@udd.cl` y etiqueta de versión v1, con ajuste para pantallas móviles.
 - Integración de Kobo con el historial, respaldo de mediciones versionado y
